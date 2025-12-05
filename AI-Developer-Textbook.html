@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Developer's Handbook | A Complete College-Level Textbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b6b;
+            --success: #00d4aa;
+            --warning: #ffd93d;
+            --info: #6c5ce7;
+            --light: #f8f9fa;
+            --dark: #0f0f1a;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--light);
+            color: var(--primary);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* COVER PAGE */
+        .cover {
+            min-height: 100vh;
+            background: var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(233, 69, 96, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(108, 92, 231, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0, 212, 170, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 30px rgba(233, 69, 96, 0.5);
+        }
+
+        .cover .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cover .edition {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .cover .author {
+            color: var(--success);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .cover .pizza-emoji {
+            font-size: 3rem;
+            margin-top: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* TABLE OF CONTENTS */
+        .toc {
+            background: white;
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .toc h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .toc-item {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .toc-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .toc-item .chapter-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .toc-item .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+
+        .toc-item .chapter-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* CHAPTER STYLES */
+        .chapter {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            page-break-before: always;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-header.gradient-1 { background: var(--gradient-1); }
+        .chapter-header.gradient-2 { background: var(--gradient-2); }
+        .chapter-header.gradient-3 { background: var(--gradient-3); }
+        .chapter-header.gradient-4 { background: var(--gradient-4); }
+        .chapter-header.gradient-5 { background: var(--gradient-5); }
+
+        .chapter-header .chapter-number {
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.3);
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            top: -20px;
+            right: 20px;
+        }
+
+        .chapter-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chapter-header .chapter-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LEARNING OBJECTIVES */
+        .learning-objectives {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 5px solid var(--success);
+        }
+
+        .learning-objectives h3 {
+            color: #2e7d32;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .learning-objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .learning-objectives li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .learning-objectives li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .section h4 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* DIAGRAMS */
+        .diagram {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .diagram-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* FLOW DIAGRAM */
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .flow-node {
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 200px;
+            position: relative;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .flow-node:nth-child(1) { animation-delay: 0.1s; }
+        .flow-node:nth-child(3) { animation-delay: 0.3s; }
+        .flow-node:nth-child(5) { animation-delay: 0.5s; }
+        .flow-node:nth-child(7) { animation-delay: 0.7s; }
+        .flow-node:nth-child(9) { animation-delay: 0.9s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flow-arrow {
+            width: 3px;
+            height: 40px;
+            background: var(--accent);
+            position: relative;
+        }
+
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid var(--accent);
+        }
+
+        /* ARCHITECTURE DIAGRAM */
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .arch-layer {
+            grid-column: span 3;
+            background: var(--light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px dashed #ddd;
+        }
+
+        .arch-layer.host {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .arch-layer.client {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+        }
+
+        .arch-layer.servers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            background: white;
+        }
+
+        .server-box {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* INTERACTIVE BOXES */
+        .info-box {
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box.definition {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196f3;
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 5px solid #ff9800;
+        }
+
+        .info-box.tip {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 5px solid #9c27b0;
+        }
+
+        .info-box.exercise {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #4caf50;
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box.definition h4 { color: #1565c0; }
+        .info-box.warning h4 { color: #e65100; }
+        .info-box.tip h4 { color: #7b1fa2; }
+        .info-box.exercise h4 { color: #2e7d32; }
+
+        /* CODE BLOCKS */
+        .code-block {
+            background: var(--dark);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: attr(data-language);
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .code-block code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #a5d6ff;
+            line-height: 1.6;
+        }
+
+        .code-block .comment { color: #6a737d; }
+        .code-block .keyword { color: #ff7b72; }
+        .code-block .string { color: #a5d6ff; }
+        .code-block .function { color: #d2a8ff; }
+
+        /* COMPARISON TABLE */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #eee;
+            background: white;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: var(--light);
+        }
+
+        .comparison-table tr:hover td {
+            background: #e8f5e9;
+        }
+
+        /* QUIZ SECTION */
+        .quiz {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .quiz h4 {
+            color: #c2185b;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            padding: 0.8rem 1.2rem;
+            background: var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        /* HANDS-ON LAB */
+        .lab {
+            background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            color: white;
+        }
+
+        .lab h4 {
+            color: var(--success);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lab-step {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .lab-step-num {
+            display: inline-block;
+            background: var(--success);
+            color: var(--dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* ANIMATED COMPONENTS */
+        .token-animation {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .token {
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            animation: tokenPop 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .token:nth-child(1) { animation-delay: 0.1s; }
+        .token:nth-child(2) { animation-delay: 0.2s; }
+        .token:nth-child(3) { animation-delay: 0.3s; }
+        .token:nth-child(4) { animation-delay: 0.4s; }
+        .token:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes tokenPop {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* AGENT LOOP DIAGRAM */
+        .agent-loop {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .agent-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 4px dashed var(--accent);
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .agent-step {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+            animation: counterRotate 20s linear infinite;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes counterRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        .agent-step.observe {
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-3);
+            color: white;
+        }
+
+        .agent-step.think {
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .agent-step.act {
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .agent-step.result {
+            left: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-4);
+            color: var(--primary);
+        }
+
+        .agent-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* MCP ARCHITECTURE */
+        .mcp-architecture {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .mcp-layer {
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .mcp-host {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .mcp-client {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .mcp-gateway {
+            background: linear-gradient(135deg, #ffd93d 0%, #ff9800 100%);
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .mcp-servers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 16px;
+            border: 2px dashed #ddd;
+        }
+
+        .mcp-server {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease;
+        }
+
+        .mcp-server:hover {
+            transform: scale(1.05);
+        }
+
+        .mcp-connector {
+            width: 4px;
+            height: 30px;
+            background: var(--accent);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .mcp-connector::after {
+            content: '↓';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* KEY CONCEPTS */
+        .key-concept {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        }
+
+        .key-concept-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .key-concept-content h5 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* SUMMARY BOX */
+        .summary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .summary h4 {
+            color: var(--success);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary ul {
+            list-style: none;
+        }
+
+        .summary li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .summary li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            .cover { page-break-after: always; }
+            .chapter { page-break-before: always; }
+            .diagram { page-break-inside: avoid; }
+            .info-box { page-break-inside: avoid; }
+            .code-block { page-break-inside: avoid; }
+            body { font-size: 12pt; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 2.5rem; }
+            .chapter-header h2 { font-size: 2rem; }
+            .section h3 { font-size: 1.5rem; }
+            .agent-circle { width: 200px; height: 200px; }
+            .agent-step { width: 70px; height: 70px; font-size: 0.7rem; }
+            .agent-center { width: 80px; height: 80px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <div class="cover-content">
+        <div class="edition">First Edition • 2025</div>
+        <h1>The AI Developer's<br>Handbook</h1>
+        <p class="subtitle">A Complete College-Level Textbook on<br>MCP Servers, AI Agents & Modern Development</p>
+        <p class="author">Prepared for: sciontut.btc</p>
+        <div class="pizza-emoji">🍕🚀</div>
+    </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+    <h2>📚 Table of Contents</h2>
+    <div class="toc-grid">
+        <div class="toc-item">
+            <div class="chapter-num">01</div>
+            <div class="chapter-title">Foundations of AI Systems</div>
+            <div class="chapter-desc">Understanding LLMs, tokens, and how AI thinks</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">02</div>
+            <div class="chapter-title">The MCP Protocol</div>
+            <div class="chapter-desc">Architecture, servers, and the Docker toolkit</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">03</div>
+            <div class="chapter-title">AI Agents Demystified</div>
+            <div class="chapter-desc">The agent loop, tools, and autonomous systems</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">04</div>
+            <div class="chapter-title">Your Development Environment</div>
+            <div class="chapter-desc">Claude Code, Cursor, LM Studio setup</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">05</div>
+            <div class="chapter-title">GitHub & Version Control</div>
+            <div class="chapter-desc">Building your portfolio with AI assistance</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">06</div>
+            <div class="chapter-title">Mobile App Development</div>
+            <div class="chapter-desc">React Native, Expo, and modern mobile stacks</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">07</div>
+            <div class="chapter-title">Web Development Mastery</div>
+            <div class="chapter-desc">Astro, Next.js, and stunning websites</div>
+        </div>
+        <div class="toc-item">
+            <div class="chapter-num">08</div>
+            <div class="chapter-title">Prompt Engineering</div>
+            <div class="chapter-desc">The art and science of AI communication</div>
+        </div>
+    </div>
+</div>
+
+<!-- CHAPTER 1: FOUNDATIONS -->
+<div class="chapter">
+    <div class="chapter-header gradient-1">
+        <span class="chapter-number">01</span>
+        <h2>Foundations of AI Systems</h2>
+        <p class="chapter-subtitle">Understanding the Engine Behind Modern AI</p>
+    </div>
+
+    <div class="learning-objectives">
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+            <li>Explain how Large Language Models (LLMs) process and generate text</li>
+            <li>Define tokens and calculate context window usage</li>
+            <li>Understand the difference between various AI models</li>
+            <li>Describe how temperature affects AI responses</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>1.1 What is a Large Language Model?</h3>
+        
+        <p>A <strong>Large Language Model (LLM)</strong> is a type of artificial intelligence trained on massive amounts of text data. Think of it as a sophisticated pattern recognition system that has read billions of web pages, books, code repositories, and documents. When you ask it a question, it doesn't "know" the answer — it predicts the most likely sequence of words based on patterns it learned during training.</p>
+
+        <div class="info-box definition">
+            <h4>📖 Definition: Large Language Model</h4>
+            <p>An LLM is a neural network with billions of parameters, trained to predict the next token in a sequence. The "large" refers to both the model size (billions of parameters) and training data (trillions of tokens).</p>
+        </div>
+
+        <h4>🧩 How LLMs Process Text</h4>
+        
+        <p>LLMs don't read text the way humans do. Instead, they break text into <strong>tokens</strong> — small pieces that can be words, parts of words, or even single characters.</p>
+
+        <div class="diagram">
+            <div class="diagram-title">Tokenization Example</div>
+            <p style="text-align: center; margin-bottom: 1rem;">The sentence "Hello, I'm learning AI!" becomes:</p>
+            <div class="token-animation">
+                <div class="token">Hello</div>
+                <div class="token">,</div>
+                <div class="token">I</div>
+                <div class="token">'m</div>
+                <div class="token">learning</div>
+                <div class="token">AI</div>
+                <div class="token">!</div>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; color: #666;">= 7 tokens (roughly 4 characters per token on average)</p>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-3);">🎰</div>
+            <div class="key-concept-content">
+                <h5>Context Window</h5>
+                <p>The context window is the maximum number of tokens the model can "see" at once. Claude has a 200,000 token context window — roughly 150,000 words or 500 pages of text. This determines how much information you can include in a single conversation.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-5);">🌡️</div>
+            <div class="key-concept-content">
+                <h5>Temperature</h5>
+                <p>Temperature controls randomness in responses. At temperature 0, the model always picks the most likely next token (deterministic). At temperature 1, it samples more randomly from possibilities (creative). For code, use low temperature. For creative writing, use higher.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>1.2 The Transformer Architecture</h3>
+        
+        <p>All modern LLMs are built on the <strong>Transformer</strong> architecture, introduced in 2017. The key innovation is the <strong>attention mechanism</strong> — the ability to look at all parts of the input simultaneously and determine which parts are most relevant to each other.</p>
+
+        <div class="diagram">
+            <div class="diagram-title">Simplified Transformer Flow</div>
+            <div class="flow-diagram">
+                <div class="flow-node" style="background: var(--gradient-3); color: white;">
+                    📝 Input Text<br><small>"What is Python?"</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-1); color: white;">
+                    🔢 Tokenization<br><small>Break into tokens</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-2); color: white;">
+                    🧮 Embedding<br><small>Convert to vectors</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-4); color: var(--primary);">
+                    🔍 Attention Layers<br><small>Find relationships</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-5); color: var(--primary);">
+                    📤 Output<br><small>Predict next token</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box tip">
+            <h4>💡 Pro Tip: Token Efficiency</h4>
+            <p>When working with AI, being concise saves tokens (and money on API calls). Instead of "I would like you to please help me write a function that can sort a list of numbers," try "Write a Python function to sort a list of numbers."</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>1.3 Model Comparison</h3>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Provider</th>
+                    <th>Context Window</th>
+                    <th>Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Claude Opus 4.5</strong></td>
+                    <td>Anthropic</td>
+                    <td>200K tokens</td>
+                    <td>Complex reasoning, long documents</td>
+                </tr>
+                <tr>
+                    <td><strong>Claude Sonnet 4.5</strong></td>
+                    <td>Anthropic</td>
+                    <td>200K tokens</td>
+                    <td>Daily coding, balanced speed/quality</td>
+                </tr>
+                <tr>
+                    <td><strong>GPT-4o</strong></td>
+                    <td>OpenAI</td>
+                    <td>128K tokens</td>
+                    <td>Multimodal tasks, vision</td>
+                </tr>
+                <tr>
+                    <td><strong>Gemini 2.5 Pro</strong></td>
+                    <td>Google</td>
+                    <td>1M tokens</td>
+                    <td>Huge codebases, free tier</td>
+                </tr>
+                <tr>
+                    <td><strong>Llama 3.3 70B</strong></td>
+                    <td>Meta (Open)</td>
+                    <td>128K tokens</td>
+                    <td>Local/private deployments</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="quiz">
+        <h4>🧠 Knowledge Check</h4>
+        <div class="quiz-question">
+            <p>1. What determines how much text an LLM can process at once?</p>
+            <div class="quiz-options">
+                <div class="quiz-option">A) The number of parameters</div>
+                <div class="quiz-option">B) The context window size</div>
+                <div class="quiz-option">C) The temperature setting</div>
+                <div class="quiz-option">D) The training data size</div>
+            </div>
+        </div>
+        <div class="quiz-question">
+            <p>2. If you want more deterministic, predictable code generation, you should:</p>
+            <div class="quiz-options">
+                <div class="quiz-option">A) Use a higher temperature</div>
+                <div class="quiz-option">B) Use a lower temperature</div>
+                <div class="quiz-option">C) Use more tokens</div>
+                <div class="quiz-option">D) Use a smaller model</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lab">
+        <h4>🔬 Hands-On Lab: Token Counting</h4>
+        <p>Let's explore tokens in practice!</p>
+        
+        <div class="lab-step">
+            <span class="lab-step-num">1</span>
+            <strong>Open your terminal and run:</strong>
+            <div class="code-block" data-language="bash">
+                <code><span class="comment"># Install the tiktoken library</span>
+pip install tiktoken --break-system-packages
+
+<span class="comment"># Create a quick Python script</span>
+python3 -c "
+import tiktoken
+enc = tiktoken.encoding_for_model('gpt-4')
+text = 'Hello, I am learning about AI tokens!'
+tokens = enc.encode(text)
+print(f'Text: {text}')
+print(f'Tokens: {tokens}')
+print(f'Token count: {len(tokens)}')
+"</code>
+            </div>
+        </div>
+        
+        <div class="lab-step">
+            <span class="lab-step-num">2</span>
+            <strong>Experiment with different texts:</strong>
+            <p>Try tokenizing code vs. English text. You'll notice code often uses more tokens because of special characters and syntax.</p>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h4>📋 Chapter 1 Summary</h4>
+        <ul>
+            <li>LLMs predict the next token based on patterns learned from training data</li>
+            <li>Tokens are the atomic units of text processing (~4 characters each)</li>
+            <li>Context window determines how much text the model can process at once</li>
+            <li>Temperature controls creativity vs. predictability</li>
+            <li>Different models have different strengths — choose based on your task</li>
+        </ul>
+    </div>
+</div>
+
+<!-- CHAPTER 2: MCP PROTOCOL -->
+<div class="chapter">
+    <div class="chapter-header gradient-2">
+        <span class="chapter-number">02</span>
+        <h2>The MCP Protocol</h2>
+        <p class="chapter-subtitle">Connecting AI to the Real World</p>
+    </div>
+
+    <div class="learning-objectives">
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+            <li>Explain the Model Context Protocol (MCP) architecture</li>
+            <li>Understand the role of hosts, clients, and servers</li>
+            <li>Manage MCP servers using the Docker MCP Toolkit</li>
+            <li>Configure and troubleshoot MCP connections</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>2.1 What is MCP?</h3>
+        
+        <p>The <strong>Model Context Protocol (MCP)</strong> is an open standard created by Anthropic that allows AI models to connect to external tools and data sources. Think of it as a universal adapter system — like USB ports for AI.</p>
+
+        <p>Without MCP, an AI can only use what's in its training data. With MCP, it can search the web, read your files, push code to GitHub, query databases, and much more.</p>
+
+        <div class="info-box definition">
+            <h4>📖 Definition: Model Context Protocol</h4>
+            <p>MCP is a standardized protocol that defines how AI applications (hosts) communicate with external capabilities (servers) through a managed connection layer (clients). It enables AI to take actions in the real world.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>2.2 MCP Architecture</h3>
+
+        <div class="diagram">
+            <div class="diagram-title">MCP Architecture: Your Current Setup</div>
+            <div class="mcp-architecture">
+                <div class="mcp-layer mcp-host">
+                    <strong>🏠 MCP HOST</strong><br>
+                    Claude Desktop / Cursor / Claude Code<br>
+                    <small>The AI application you interact with</small>
+                </div>
+                
+                <div class="mcp-connector"></div>
+                
+                <div class="mcp-layer mcp-client">
+                    <strong>🔌 MCP CLIENT</strong><br>
+                    Built into the host application<br>
+                    <small>Manages connections to servers</small>
+                </div>
+                
+                <div class="mcp-connector"></div>
+                
+                <div class="mcp-layer mcp-gateway">
+                    <strong>🚪 DOCKER MCP GATEWAY</strong><br>
+                    docker mcp gateway run<br>
+                    <small>Routes requests to the right server</small>
+                </div>
+                
+                <div class="mcp-connector"></div>
+                
+                <div class="mcp-servers-grid">
+                    <div class="mcp-server">🐙 GitHub</div>
+                    <div class="mcp-server">🔍 Brave Search</div>
+                    <div class="mcp-server">🎭 Playwright</div>
+                    <div class="mcp-server">📝 Obsidian</div>
+                    <div class="mcp-server">🌐 Fetch</div>
+                    <div class="mcp-server">🦆 DuckDuckGo</div>
+                    <div class="mcp-server">📺 YouTube</div>
+                    <div class="mcp-server">🏠 Airbnb</div>
+                    <div class="mcp-server">📱 Maestro</div>
+                </div>
+            </div>
+        </div>
+
+        <h4>🔧 Understanding Each Layer</h4>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-1);">🏠</div>
+            <div class="key-concept-content">
+                <h5>MCP Host</h5>
+                <p>The application where you interact with AI. Claude Desktop, Cursor, and Claude Code are all hosts. They provide the user interface and conversation management.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-2);">🔌</div>
+            <div class="key-concept-content">
+                <h5>MCP Client</h5>
+                <p>The connection manager built into each host. It handles the communication protocol, authentication, and message routing between the AI and servers.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-5);">🚪</div>
+            <div class="key-concept-content">
+                <h5>Docker MCP Gateway</h5>
+                <p>Your setup uses Docker's MCP Toolkit, which provides a unified gateway. This gateway manages multiple servers in containers, handles secrets, and provides a single connection point.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-4);">⚡</div>
+            <div class="key-concept-content">
+                <h5>MCP Servers</h5>
+                <p>Individual capability providers. Each server exposes specific tools (functions the AI can call), resources (data it can access), and prompts (pre-built templates).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>2.3 Your Server Toolkit</h3>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Server</th>
+                    <th>Tools Provided</th>
+                    <th>Use Cases</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>🐙 github-official</strong></td>
+                    <td>40 tools</td>
+                    <td>Create repos, PRs, issues, search code, manage branches</td>
+                </tr>
+                <tr>
+                    <td><strong>🔍 brave</strong></td>
+                    <td>6 tools</td>
+                    <td>Web search, news, images, local business search</td>
+                </tr>
+                <tr>
+                    <td><strong>🎭 playwright</strong></td>
+                    <td>22 tools</td>
+                    <td>Browser automation, screenshots, form filling, testing</td>
+                </tr>
+                <tr>
+                    <td><strong>📝 obsidian</strong></td>
+                    <td>12 tools</td>
+                    <td>Read/write notes, search vault, manage knowledge base</td>
+                </tr>
+                <tr>
+                    <td><strong>🌐 fetch</strong></td>
+                    <td>1 tool</td>
+                    <td>Retrieve content from any URL</td>
+                </tr>
+                <tr>
+                    <td><strong>🦆 duckduckgo</strong></td>
+                    <td>2 tools</td>
+                    <td>Private web search without tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>📺 youtube_transcript</strong></td>
+                    <td>3 tools</td>
+                    <td>Extract video transcripts, timestamps, info</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>2.4 Managing MCP with Docker</h3>
+
+        <div class="code-block" data-language="bash">
+            <code><span class="comment"># List all available servers</span>
+docker mcp server ls
+
+<span class="comment"># Enable a new server</span>
+docker mcp server enable filesystem
+
+<span class="comment"># Disable a problematic server</span>
+docker mcp server disable maestro-mcp-server
+
+<span class="comment"># Configure server secrets (like API keys)</span>
+docker mcp server configure brave
+
+<span class="comment"># Check which clients are connected</span>
+docker mcp client ls --global
+
+<span class="comment"># Connect to Claude Desktop</span>
+docker mcp client connect claude-desktop --global
+
+<span class="comment"># Search for new servers in the catalog</span>
+docker mcp catalog search "database"</code>
+            </div>
+
+        <div class="info-box warning">
+            <h4>⚠️ Common Issue: Timeout Errors</h4>
+            <p>If Claude shows "disconnected" and logs show timeout errors, one of your servers is taking too long to start. The solution is to disable the problematic server:</p>
+            <div class="code-block" data-language="bash">
+                <code><span class="comment"># Check logs for which server failed</span>
+tail -50 ~/Library/Logs/Claude/mcp-server-MCP_DOCKER.log
+
+<span class="comment"># Disable the slow server</span>
+docker mcp server disable maestro-mcp-server
+
+<span class="comment"># Restart Claude</span>
+pkill -x "Claude" && open -a "Claude"</code>
+            </div>
+        </div>
+    </div>
+
+    <div class="lab">
+        <h4>🔬 Hands-On Lab: Explore Your MCP Setup</h4>
+        
+        <div class="lab-step">
+            <span class="lab-step-num">1</span>
+            <strong>Check your current server status:</strong>
+            <div class="code-block" data-language="bash">
+                <code>docker mcp server ls</code>
+            </div>
+        </div>
+        
+        <div class="lab-step">
+            <span class="lab-step-num">2</span>
+            <strong>View the config file Claude uses:</strong>
+            <div class="code-block" data-language="bash">
+                <code>cat ~/Library/Application\ Support/Claude/claude_desktop_config.json</code>
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <span class="lab-step-num">3</span>
+            <strong>Search for an interesting server to add:</strong>
+            <div class="code-block" data-language="bash">
+                <code>docker mcp catalog search "memory"</code>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h4>📋 Chapter 2 Summary</h4>
+        <ul>
+            <li>MCP is a protocol that connects AI to external tools and data</li>
+            <li>Architecture: Host → Client → Gateway → Servers</li>
+            <li>Docker MCP Toolkit provides containerized server management</li>
+            <li>You have 9 servers with 88+ tools available</li>
+            <li>Use <code>docker mcp</code> commands to manage your setup</li>
+        </ul>
+    </div>
+</div>
+
+<!-- CHAPTER 3: AI AGENTS -->
+<div class="chapter">
+    <div class="chapter-header gradient-3">
+        <span class="chapter-number">03</span>
+        <h2>AI Agents Demystified</h2>
+        <p class="chapter-subtitle">From Chatbots to Autonomous Systems</p>
+    </div>
+
+    <div class="learning-objectives">
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+            <li>Define what makes an AI system an "agent"</li>
+            <li>Understand the observe-think-act loop</li>
+            <li>Identify agent capabilities in your current tools</li>
+            <li>Design effective agent workflows</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>3.1 What is an AI Agent?</h3>
+        
+        <p>The term "agent" gets thrown around a lot in AI, but it has a specific meaning. An <strong>AI agent</strong> is a system that can perceive its environment, make decisions, and take actions to achieve goals — not just generate text.</p>
+
+        <div class="diagram">
+            <div class="diagram-title">Chatbot vs. Agent</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1rem;">
+                <div style="background: #ffebee; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ef5350;">
+                    <h4 style="color: #c62828; margin-bottom: 1rem;">💬 Chatbot</h4>
+                    <p><strong>You:</strong> "Create a file called hello.py"</p>
+                    <p><strong>Bot:</strong> "To create a file, open your terminal and type: <code>touch hello.py</code>"</p>
+                    <p style="color: #666; font-style: italic; margin-top: 1rem;">Gives instructions but doesn't act</p>
+                </div>
+                <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #66bb6a;">
+                    <h4 style="color: #2e7d32; margin-bottom: 1rem;">🤖 Agent</h4>
+                    <p><strong>You:</strong> "Create a file called hello.py"</p>
+                    <p><strong>Agent:</strong> *creates the file*<br>"Done! I've created hello.py with a basic template."</p>
+                    <p style="color: #666; font-style: italic; margin-top: 1rem;">Takes action in the real world</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box definition">
+            <h4>📖 Definition: AI Agent</h4>
+            <p>An AI agent is an autonomous system that can: (1) perceive its environment through sensors/inputs, (2) reason about what actions to take, (3) execute those actions through tools/actuators, and (4) learn from the results to improve future decisions.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>3.2 The Agent Loop</h3>
+        
+        <p>All AI agents follow a fundamental cycle called the <strong>agent loop</strong>. This is the heartbeat of autonomous AI systems.</p>
+
+        <div class="diagram">
+            <div class="diagram-title">The Agent Loop</div>
+            <div class="agent-loop">
+                <div class="agent-circle">
+                    <div class="agent-step observe">👁️<br>OBSERVE</div>
+                    <div class="agent-step think">🧠<br>THINK</div>
+                    <div class="agent-step act">⚡<br>ACT</div>
+                    <div class="agent-step result">📊<br>RESULT</div>
+                </div>
+                <div class="agent-center">AGENT<br>LOOP</div>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-3);">👁️</div>
+            <div class="key-concept-content">
+                <h5>1. Observe</h5>
+                <p>The agent receives input from its environment. This could be your message, file contents, search results, or any data from MCP servers.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-1);">🧠</div>
+            <div class="key-concept-content">
+                <h5>2. Think</h5>
+                <p>The LLM processes the observation and decides what to do next. This involves reasoning about the goal, available tools, and the best approach.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-2);">⚡</div>
+            <div class="key-concept-content">
+                <h5>3. Act</h5>
+                <p>The agent calls a tool — searches the web, creates a file, runs code, or any of your 88+ MCP tools. This is where the agent affects the real world.</p>
+            </div>
+        </div>
+
+        <div class="key-concept">
+            <div class="key-concept-icon" style="background: var(--gradient-4);">📊</div>
+            <div class="key-concept-content">
+                <h5>4. Result</h5>
+                <p>The tool returns a result. The agent observes this new information and the loop continues until the task is complete.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>3.3 Agent Example: Research Task</h3>
+
+        <p>Let's trace through how an agent handles a complex request:</p>
+
+        <div class="diagram">
+            <div class="diagram-title">Agent Workflow: "Research Bitcoin Ordinals news and summarize"</div>
+            <div class="flow-diagram">
+                <div class="flow-node" style="background: #e3f2fd; color: var(--primary); border: 2px solid #2196f3;">
+                    <strong>Loop 1: Observe</strong><br>
+                    Receive user request
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #fce4ec; color: var(--primary); border: 2px solid #e91e63;">
+                    <strong>Loop 1: Think</strong><br>
+                    "I need to search for recent Ordinals news"
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #fff3e0; color: var(--primary); border: 2px solid #ff9800;">
+                    <strong>Loop 1: Act</strong><br>
+                    Call brave_news_search("Bitcoin Ordinals")
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #e8f5e9; color: var(--primary); border: 2px solid #4caf50;">
+                    <strong>Loop 1: Result</strong><br>
+                    Receive 10 news articles
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #e3f2fd; color: var(--primary); border: 2px solid #2196f3;">
+                    <strong>Loop 2: Observe</strong><br>
+                    Process search results
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #fce4ec; color: var(--primary); border: 2px solid #e91e63;">
+                    <strong>Loop 2: Think</strong><br>
+                    "Need more detail on top article"
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #fff3e0; color: var(--primary); border: 2px solid #ff9800;">
+                    <strong>Loop 2: Act</strong><br>
+                    Call web_fetch(article_url)
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: #f3e5f5; color: var(--primary); border: 2px solid #9c27b0;">
+                    <strong>Complete</strong><br>
+                    Synthesize and respond to user
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>3.4 Your Agent Capabilities</h3>
+
+        <p>Right now, Claude (with your MCP setup) can act as your agent. Here's what I can do:</p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Capability</th>
+                    <th>Tools Used</th>
+                    <th>Example Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>🔍 Research</strong></td>
+                    <td>brave_search, web_fetch, duckduckgo</td>
+                    <td>Find current info, read articles, compare sources</td>
+                </tr>
+                <tr>
+                    <td><strong>💻 Coding</strong></td>
+                    <td>bash, create_file, str_replace</td>
+                    <td>Write code, run scripts, create projects</td>
+                </tr>
+                <tr>
+                    <td><strong>🐙 GitHub</strong></td>
+                    <td>github-official (40 tools)</td>
+                    <td>Create repos, PRs, manage issues, search code</td>
+                </tr>
+                <tr>
+                    <td><strong>🌐 Browsing</strong></td>
+                    <td>playwright (22 tools)</td>
+                    <td>Navigate sites, fill forms, take screenshots</td>
+                </tr>
+                <tr>
+                    <td><strong>📝 Notes</strong></td>
+                    <td>obsidian (12 tools)</td>
+                    <td>Search vault, create notes, manage knowledge</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-box exercise">
+        <h4>✏️ Exercise: Design an Agent Workflow</h4>
+        <p>Think about a task you do repeatedly. Design an agent workflow for it:</p>
+        <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+            <li>What is the task? (e.g., "Check competitor websites daily")</li>
+            <li>What observations does the agent need?</li>
+            <li>What tools would it use?</li>
+            <li>How many loops might it take?</li>
+            <li>What's the final output?</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h4>📋 Chapter 3 Summary</h4>
+        <ul>
+            <li>Agents take actions; chatbots give advice</li>
+            <li>The agent loop: Observe → Think → Act → Result → Repeat</li>
+            <li>Your setup has 88+ tools across 9 MCP servers</li>
+            <li>Claude can research, code, manage GitHub, browse, and more</li>
+            <li>Complex tasks require multiple loops through the cycle</li>
+        </ul>
+    </div>
+</div>
+
+<!-- CHAPTER 4: DEVELOPMENT ENVIRONMENT -->
+<div class="chapter">
+    <div class="chapter-header gradient-4">
+        <span class="chapter-number">04</span>
+        <h2>Your Development Environment</h2>
+        <p class="chapter-subtitle">Setting Up the Ultimate AI-Powered Workspace</p>
+    </div>
+
+    <div class="learning-objectives">
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+            <li>Configure Claude Code for terminal-based development</li>
+            <li>Master Cursor IDE shortcuts and features</li>
+            <li>Set up LM Studio for local AI inference</li>
+            <li>Choose the right tool for each task</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>4.1 The Power Stack</h3>
+
+        <p>You have three powerful AI development tools at your disposal. Each has its strengths:</p>
+
+        <div class="diagram">
+            <div class="diagram-title">Your AI Development Stack</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 1rem;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 16px; color: white; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⌨️</div>
+                    <h4 style="margin-bottom: 0.5rem;">Claude Code</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Terminal-based<br>Agentic coding<br>Deep reasoning</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 2rem; border-radius: 16px; color: white; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🖥️</div>
+                    <h4 style="margin-bottom: 0.5rem;">Cursor</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Visual IDE<br>Inline editing<br>Tab completion</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); padding: 2rem; border-radius: 16px; color: var(--primary); text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏠</div>
+                    <h4 style="margin-bottom: 0.5rem;">LM Studio</h4>
+                    <p style="font-size: 0.9rem;">Local models<br>Privacy-first<br>Free & offline</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>4.2 Claude Code</h3>
+
+        <p><strong>Claude Code</strong> is Anthropic's terminal-based coding assistant. It runs in your terminal and can autonomously navigate your codebase, create files, run commands, and make changes across multiple files.</p>
+
+        <div class="code-block" data-language="bash">
+            <code><span class="comment"># Install Claude Code</span>
+npm install -g @anthropic-ai/claude-code
+
+<span class="comment"># Set your API key (get from console.anthropic.com)</span>
+export ANTHROPIC_API_KEY=sk-ant-...
+
+<span class="comment"># Start Claude Code in your project directory</span>
+cd ~/projects/my-app
+claude</code>
+        </div>
+
+        <h4>Essential Commands</h4>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>/help</code></td><td>Show all available commands</td></tr>
+                <tr><td><code>/clear</code></td><td>Clear conversation history</td></tr>
+                <tr><td><code>/compact</code></td><td>Summarize conversation to save tokens</td></tr>
+                <tr><td><code>/cost</code></td><td>Show token usage and estimated cost</td></tr>
+                <tr><td><code>/doctor</code></td><td>Diagnose configuration issues</td></tr>
+                <tr><td><code>/memory</code></td><td>View/edit project memory</td></tr>
+                <tr><td><code>/review</code></td><td>Request code review</td></tr>
+            </tbody>
+        </table>
+
+        <div class="info-box tip">
+            <h4>💡 Pro Tip: Project Memory</h4>
+            <p>Claude Code can remember context about your project. Use <code>/memory</code> to set things like "This is a React Native app using NativeWind" or "Always use TypeScript strict mode." This context persists across sessions.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>4.3 Cursor IDE</h3>
+
+        <p><strong>Cursor</strong> is VS Code with AI superpowers built in. It provides the familiar IDE experience with inline code generation, multi-file editing, and intelligent completions.</p>
+
+        <h4>Essential Shortcuts</h4>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Shortcut</th>
+                    <th>Action</th>
+                    <th>When to Use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>Cmd + K</code></td>
+                    <td>Inline Edit</td>
+                    <td>Quick edits to selected code</td>
+                </tr>
+                <tr>
+                    <td><code>Cmd + L</code></td>
+                    <td>Chat Sidebar</td>
+                    <td>Longer conversations, explanations</td>
+                </tr>
+                <tr>
+                    <td><code>Cmd + I</code></td>
+                    <td>Composer</td>
+                    <td>Multi-file generation, new features</td>
+                </tr>
+                <tr>
+                    <td><code>Tab</code></td>
+                    <td>Accept Suggestion</td>
+                    <td>Inline completions</td>
+                </tr>
+                <tr>
+                    <td><code>Cmd + Shift + K</code></td>
+                    <td>Generate from Selection</td>
+                    <td>Transform selected code</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box exercise">
+            <h4>✏️ Exercise: Cursor Workflow</h4>
+            <p>Try this workflow in Cursor:</p>
+            <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                <li>Open a new file, press <code>Cmd + I</code></li>
+                <li>Type: "Create a React component for a Bitcoin price display with NativeWind styling"</li>
+                <li>Watch Cursor generate the component</li>
+                <li>Use <code>Cmd + K</code> to refine specific parts</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>4.4 LM Studio</h3>
+
+        <p><strong>LM Studio</strong> lets you run AI models locally on your Mac. This means complete privacy (code never leaves your machine), no API costs, and offline capability.</p>
+
+        <h4>Recommended Models for Coding</h4>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Size</th>
+                    <th>RAM Needed</th>
+                    <th>Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Qwen 2.5 Coder 7B</strong></td>
+                    <td>~4GB</td>
+                    <td>8GB</td>
+                    <td>Fast code completion</td>
+                </tr>
+                <tr>
+                    <td><strong>DeepSeek Coder V2 Lite</strong></td>
+                    <td>~9GB</td>
+                    <td>16GB</td>
+                    <td>Better code understanding</td>
+                </tr>
+                <tr>
+                    <td><strong>Llama 3.3 8B</strong></td>
+                    <td>~5GB</td>
+                    <td>16GB</td>
+                    <td>General coding tasks</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="code-block" data-language="bash">
+            <code><span class="comment"># After starting LM Studio's local server:</span>
+
+<span class="comment"># Test the connection</span>
+curl http://localhost:1234/v1/models
+
+<span class="comment"># Use in your code (OpenAI-compatible API)</span>
+python3 -c "
+from openai import OpenAI
+client = OpenAI(base_url='http://localhost:1234/v1', api_key='not-needed')
+response = client.chat.completions.create(
+    model='local-model',
+    messages=[{'role': 'user', 'content': 'Write a Python hello world'}]
+)
+print(response.choices[0].message.content)
+"</code>
+        </div>
+
+        <div class="info-box warning">
+            <h4>⚠️ Realistic Expectations</h4>
+            <p>Local models are smaller and less capable than Claude or GPT-4. They're great for:</p>
+            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                <li>Simple code completions</li>
+                <li>Privacy-sensitive work</li>
+                <li>Offline development</li>
+                <li>Learning and experimentation</li>
+            </ul>
+            <p style="margin-top: 0.5rem;">For complex architecture decisions or multi-file refactoring, use Claude or Cursor with cloud AI.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>4.5 When to Use What</h3>
+
+        <div class="diagram">
+            <div class="diagram-title">Tool Selection Guide</div>
+            <div style="display: grid; gap: 1rem; padding: 1rem;">
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center; padding: 1rem; background: #e3f2fd; border-radius: 12px;">
+                    <strong style="color: #1565c0;">Quick inline edits</strong>
+                    <span>→ Cursor (<code>Cmd + K</code>)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center; padding: 1rem; background: #f3e5f5; border-radius: 12px;">
+                    <strong style="color: #7b1fa2;">New feature from scratch</strong>
+                    <span>→ Cursor Composer (<code>Cmd + I</code>)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center; padding: 1rem; background: #e8f5e9; border-radius: 12px;">
+                    <strong style="color: #2e7d32;">Complex refactoring</strong>
+                    <span>→ Claude Code (terminal)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center; padding: 1rem; background: #fff3e0; border-radius: 12px;">
+                    <strong style="color: #e65100;">Architecture planning</strong>
+                    <span>→ Claude Desktop (this chat)</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center; padding: 1rem; background: #fce4ec; border-radius: 12px;">
+                    <strong style="color: #c2185b;">Private/offline work</strong>
+                    <span>→ LM Studio (local)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h4>📋 Chapter 4 Summary</h4>
+        <ul>
+            <li>Claude Code: Terminal-based, best for complex multi-file tasks</li>
+            <li>Cursor: Visual IDE, best for daily coding with Cmd+K, Cmd+L, Cmd+I</li>
+            <li>LM Studio: Local models, best for privacy and offline work</li>
+            <li>Match the tool to the task for maximum productivity</li>
+        </ul>
+    </div>
+</div>
+
+<!-- CHAPTER 5: GITHUB -->
+<div class="chapter">
+    <div class="chapter-header gradient-5">
+        <span class="chapter-number">05</span>
+        <h2>GitHub & Version Control</h2>
+        <p class="chapter-subtitle">Building Your Portfolio with AI Assistance</p>
+    </div>
+
+    <div class="learning-objectives">
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+            <li>Structure a professional GitHub profile</li>
+            <li>Use the GitHub MCP server for automated workflows</li>
+            <li>Implement AI-assisted commit and PR workflows</li>
+            <li>Build a portfolio that showcases your skills</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>5.1 Repository Strategy</h3>
+
+        <p>Your GitHub profile is your portfolio. Organize it strategically to showcase your skills and make AI assistance seamless.</p>
+
+        <div class="code-block" data-language="text">
+            <code>github.com/sciontut/
+├── 🌟 portfolio/              <span class="comment"># Pinned: Your showcase website</span>
+├── 🍕 pizza-ninjas-app/       <span class="comment"># Pinned: Main mobile project</span>
+├── ₿ ordinals-toolkit/        <span class="comment"># Pinned: Bitcoin/Web3 tools</span>
+├── 📊 runes-explorer/         <span class="comment"># Pinned: Protocol explorer</span>
+│
+├── 🔒 client-projects/        <span class="comment"># Private: Client work</span>
+│   ├── client-a-website/
+│   └── client-b-app/
+│
+├── 📚 learning/               <span class="comment"># Public: Your journey</span>
+│   ├── python-scripts/
+│   ├── astro-experiments/
+│   └── react-native-labs/
+│
+└── 📦 templates/              <span class="comment"># Public: Reusable starters</span>
+    ├── expo-nativewind-starter/
+    └── astro-portfolio-starter/</code>
+        </div>
+
+        <div class="info-box tip">
+            <h4>💡 Pro Tip: Pin Your Best Work</h4>
+            <p>GitHub lets you pin up to 6 repositories on your profile. Choose:</p>
+            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                <li>2-3 completed projects that show your skills</li>
+                <li>1 template/starter that others can use</li>
+                <li>1-2 active projects showing current work</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>5.2 Using the GitHub MCP Server</h3>
+
+        <p>Your <code>github-official</code> MCP server has 40 tools. Here are the most useful:</p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Tool</th>
+                    <th>What It Does</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>create_repository</code></td><td>Create new repos with README</td></tr>
+                <tr><td><code>create_pull_request</code></td><td>Open PRs with description</td></tr>
+                <tr><td><code>push_files</code></td><td>Commit multiple files at once</td></tr>
+                <tr><td><code>search_code</code></td><td>Find code across all repos</td></tr>
+                <tr><td><code>issue_write</code></td><td>Create and manage issues</td></tr>
+                <tr><td><code>get_file_contents</code></td><td>Read files from repos</td></tr>
+                <tr><td><code>list_commits</code></td><td>View commit history</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Example: Ask Claude to Save Your Work</h4>
+
+        <div class="code-block" data-language="prompt">
+            <code><span class="comment"># Example prompts for GitHub automation:</span>
+
+"Create a new private repository called 'my-portfolio' 
+with a README describing my web development projects"
+
+"Push my updated authentication code to the 
+feature/user-auth branch with a descriptive commit"
+
+"Create a PR from feature/user-auth to main with a 
+summary of the changes I made"
+
+"Search my repos for any files containing 'API_KEY' 
+that shouldn't be committed"</code>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>5.3 AI-Assisted Git Workflow</h3>
+
+        <div class="diagram">
+            <div class="diagram-title">Recommended Development Workflow</div>
+            <div class="flow-diagram">
+                <div class="flow-node" style="background: var(--gradient-3); color: white;">
+                    <strong>1. Plan</strong><br>
+                    <small>Discuss with Claude Desktop</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-1); color: white;">
+                    <strong>2. Branch</strong><br>
+                    <small>git checkout -b feature/x</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-2); color: white;">
+                    <strong>3. Code</strong><br>
+                    <small>Cursor or Claude Code</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-4); color: var(--primary);">
+                    <strong>4. Commit</strong><br>
+                    <small>"Claude, commit these changes"</small>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node" style="background: var(--gradient-5); color: var(--primary);">
+                    <strong>5. PR & Merge</strong><br>
+                    <small>"Create a PR to main"</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lab">
+        <h4>🔬 Hands-On Lab: Create Your First AI-Assisted Repo</h4>
+        
+        <div class="lab-step">
+            <span class="lab-step-num">1</span>
+            <strong>Ask Claude to create a repository:</strong>
+            <p>In this chat, say: "Create a public repository called 'ai-learning-journal' with a README that describes my journey learning AI development"</p>
+        </div>
+        
+        <div class="lab-step">
+            <span class="lab-step-num">2</span>
+            <strong>Add your first file:</strong>
+            <p>Say: "Add a file called 'day-1.md' to my new repo with notes about what I learned about MCP servers today"</p>
+        </div>
+
+        <div class="lab-step">
+            <span class="lab-step-num">3</span>
+            <strong>Check the result:</strong>
+            <p>Visit github.com/[your-username]/ai-learning-journal to see your new repo!</p>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h4>📋 Chapter 5 Summary</h4>
+        <ul>
+            <li>Organize repos strategically: showcases, clients, learning, templates</li>
+            <li>Use GitHub MCP for automated workflows (40 tools available)</li>
+            <li>Let Claude handle commits, PRs, and repo management</li>
+            <li>Build your portfolio as you learn — document everything</li>
+        </ul>
+    </div>
+</div>
+
+<!-- CLOSING -->
+<div class="chapter">
+    <div class="chapter-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+        <h2>🎓 Continue Your Journey</h2>
+        <p class="chapter-subtitle">This is just the beginning</p>
+    </div>
+
+    <div class="section" style="text-align: center; padding: 3rem;">
+        <p style="font-size: 1.3rem; margin-bottom: 2rem;">This textbook covered the foundations of AI-powered development. The complete edition includes:</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="background: var(--light); padding: 1.5rem; border-radius: 12px;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                <strong>Chapter 6</strong><br>
+                Mobile App Development
+            </div>
+            <div style="background: var(--light); padding: 1.5rem; border-radius: 12px;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌐</div>
+                <strong>Chapter 7</strong><br>
+                Web Development Mastery
+            </div>
+            <div style="background: var(--light); padding: 1.5rem; border-radius: 12px;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                <strong>Chapter 8</strong><br>
+                Prompt Engineering
+            </div>
+        </div>
+
+        <div class="info-box exercise" style="text-align: left;">
+            <h4>🚀 Your Next Steps</h4>
+            <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                <li><strong>Fix MCP timeout:</strong> <code>docker mcp server disable maestro-mcp-server</code></li>
+                <li><strong>Install Claude Code:</strong> <code>npm install -g @anthropic-ai/claude-code</code></li>
+                <li><strong>Create your first repo</strong> using the GitHub MCP</li>
+                <li><strong>Build something!</strong> Start with your portfolio site</li>
+            </ol>
+        </div>
+
+        <p style="font-size: 1.5rem; margin-top: 3rem; color: var(--accent);">
+            🍕 You've got all the tools. Now build something amazing! 🚀
+        </p>
+    </div>
+</div>
+
+<script>
+    // Add smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Quiz interactivity
+    document.querySelectorAll('.quiz-option').forEach(option => {
+        option.addEventListener('click', function() {
+            const siblings = this.parentElement.querySelectorAll('.quiz-option');
+            siblings.forEach(s => s.style.background = 'var(--light)');
+            this.style.background = '#c8e6c9';
+            this.style.borderColor = '#4caf50';
+        });
+    });
+</script>
+
+</body>
+</html>
